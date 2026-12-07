@@ -51,16 +51,16 @@ export default function ResearchModal({ isOpen, initialData, onClose, onSave }) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-xl rounded-2xl border border-stone-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
-          <h3 className="font-editorial text-lg font-bold text-stone-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/50 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-blue-100 bg-blue-900 px-6 py-4">
+          <h3 className="font-editorial text-lg font-bold text-yellow-300">
             {initialData ? '연구 자료 수정' : '새 연구 자료 추가'}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700"
+            className="rounded-lg p-1.5 text-blue-200 transition hover:bg-blue-800 hover:text-white"
             aria-label="닫기"
           >
             <X className="h-5 w-5" />
@@ -152,17 +152,17 @@ export default function ResearchModal({ isOpen, initialData, onClose, onSave }) 
             />
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-stone-100 pt-4">
+          <div className="flex justify-end gap-2 border-t border-blue-100 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
+              className="rounded-xl border border-blue-200 px-4 py-2 text-sm font-medium text-blue-900 transition hover:bg-blue-50"
             >
               취소
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-stone-900 px-5 py-2 text-sm font-medium text-white transition hover:bg-stone-700"
+              className="rounded-xl bg-blue-800 px-5 py-2 text-sm font-bold text-yellow-300 transition hover:bg-blue-700"
             >
               {initialData ? '수정 저장' : '자료 등록'}
             </button>

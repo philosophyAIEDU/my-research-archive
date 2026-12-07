@@ -144,26 +144,29 @@ export default function App() {
   };
 
   const statusBadgeStyle = (status) => {
-    if (status === '완성') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-    if (status === '초고 작성중') return 'bg-amber-50 text-amber-800 border-amber-200';
-    return 'bg-stone-100 text-stone-600 border-stone-200';
+    if (status === '완성') return 'bg-blue-50 text-blue-800 border-blue-200';
+    if (status === '초고 작성중') return 'bg-yellow-100 text-yellow-900 border-yellow-300';
+    return 'bg-slate-100 text-slate-600 border-slate-200';
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-stone-900">
+    <div className="min-h-screen bg-[#F4F7FC] text-slate-900">
+      {/* 상단 블루 & 옐로우 포인트 라인 */}
+      <div className="h-1.5 w-full bg-gradient-to-r from-blue-800 via-blue-600 to-yellow-400" />
+
       {/* 상단 에디토리얼 헤더 */}
-      <header className="sticky top-0 z-30 border-b border-stone-200/90 bg-[#FAF8F5]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 border-b border-blue-100 bg-white/95 shadow-2xs backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-900 text-amber-100 shadow-xs">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-900 text-yellow-300 shadow-sm ring-2 ring-yellow-300/70">
                 <BookOpen className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="font-editorial text-lg font-bold tracking-tight text-stone-900 sm:text-xl">
+                <h1 className="font-editorial text-lg font-bold tracking-tight text-blue-950 sm:text-xl">
                   교육학 연구 아카이브 &amp; 아이디어 노트
                 </h1>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs font-medium text-blue-700/75">
                   Education Research Archive &amp; Editorial Workspace
                 </p>
               </div>
@@ -171,14 +174,14 @@ export default function App() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
               {/* 탭 전환 메뉴 */}
-              <nav className="flex rounded-xl border border-stone-200 bg-white p-1 shadow-2xs">
+              <nav className="flex rounded-xl border border-blue-200/80 bg-blue-50/70 p-1">
                 <button
                   type="button"
                   onClick={() => setActiveTab('research')}
-                  className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
+                  className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
                     activeTab === 'research'
-                      ? 'bg-stone-900 text-white'
-                      : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-blue-800 text-white shadow-xs'
+                      : 'text-blue-900/70 hover:text-blue-950'
                   }`}
                 >
                   <FileText className="h-4 w-4" />
@@ -187,10 +190,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('ideas')}
-                  className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
+                  className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
                     activeTab === 'ideas'
-                      ? 'bg-stone-900 text-white'
-                      : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-blue-800 text-white shadow-xs'
+                      : 'text-blue-900/70 hover:text-blue-950'
                   }`}
                 >
                   <Lightbulb className="h-4 w-4" />
@@ -202,20 +205,20 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsAdmin((prev) => !prev)}
-                className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                   isAdmin
-                    ? 'border-amber-300 bg-amber-100/80 text-amber-950 shadow-2xs'
-                    : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100'
+                    ? 'border-yellow-400 bg-yellow-300 text-blue-950 shadow-xs'
+                    : 'border-blue-200 bg-white text-blue-900 hover:border-blue-400 hover:bg-blue-50'
                 }`}
               >
                 {isAdmin ? (
                   <>
-                    <Unlock className="h-4 w-4 text-amber-700" />
+                    <Unlock className="h-4 w-4 text-blue-900" />
                     관리자 모드 ON (데모)
                   </>
                 ) : (
                   <>
-                    <Lock className="h-4 w-4 text-stone-500" />
+                    <Lock className="h-4 w-4 text-blue-600" />
                     관리자 로그인 (데모)
                   </>
                 )}
@@ -227,10 +230,13 @@ export default function App() {
 
       {/* 관리자 모드 안내 배너 */}
       {isAdmin && (
-        <div className="border-b border-amber-200 bg-amber-50/90">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs text-amber-900 sm:px-6">
+        <div className="border-b border-yellow-300 bg-yellow-100">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 text-xs font-medium text-blue-950 sm:px-6">
             <span>
-              <strong>데모 관리자 모드</strong>가 활성화되었습니다. 자료 추가·수정·삭제 내용은 현재 브라우저에 임시 저장됩니다. (3교시에 Firebase DB와 연결됩니다)
+              <strong className="rounded bg-blue-900 px-1.5 py-0.5 text-yellow-300">
+                데모 관리자 모드
+              </strong>{' '}
+              가 활성화되었습니다. 자료 추가·수정·삭제 내용은 현재 브라우저에 임시 저장됩니다. (3교시에 Firebase DB와 연결됩니다)
             </span>
           </div>
         </div>
@@ -240,51 +246,53 @@ export default function App() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         {activeTab === 'research' ? (
           <section>
-            {/* 에디토리얼 인트로 + 추가 버튼 */}
-            <div className="mb-8 flex flex-col justify-between gap-4 border-b border-stone-200 pb-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="mb-1 text-xs font-semibold tracking-widest text-amber-800 uppercase">
-                  Research Archive
-                </p>
-                <h2 className="font-editorial text-2xl font-bold text-stone-900 sm:text-3xl">
-                  연구 자료 아카이브
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-                  발표한 학술 논문, 대학원 세미나 강의안, 연구 보고서를 주제별로 정리한 공간입니다. 키워드 검색과 태그 필터로 원하는 자료를 빠르게 찾을 수 있습니다.
-                </p>
-              </div>
+            {/* 블루 & 옐로우 히어로 배너 */}
+            <div className="mb-8 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 p-6 text-white shadow-md sm:p-8">
+              <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                <div>
+                  <span className="inline-flex items-center rounded-full bg-yellow-300 px-3 py-0.5 text-xs font-bold tracking-wide text-blue-950 uppercase">
+                    Research Archive
+                  </span>
+                  <h2 className="font-editorial mt-3 text-2xl font-bold text-white sm:text-3xl">
+                    연구 자료 아카이브
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">
+                    발표한 학술 논문, 대학원 세미나 강의안, 연구 보고서를 주제별로 정리한 공간입니다. 키워드 검색과 태그 필터로 원하는 자료를 빠르게 찾을 수 있습니다.
+                  </p>
+                </div>
 
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingResearch(null);
-                    setResearchModalOpen(true);
-                  }}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-stone-700"
-                >
-                  <Plus className="h-4 w-4" />
-                  새 연구 자료 추가
-                </button>
-              )}
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingResearch(null);
+                      setResearchModalOpen(true);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yellow-300 px-4 py-2.5 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-yellow-200"
+                  >
+                    <Plus className="h-4 w-4" />
+                    새 연구 자료 추가
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* 검색창 및 태그 필터 */}
-            <div className="mb-6 space-y-4">
+            <div className="mb-6 space-y-4 rounded-2xl border border-blue-100 bg-white p-4 shadow-2xs sm:p-5">
               <div className="relative max-w-md">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-blue-500" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="논문 제목, 요약, 키워드로 검색..."
-                  className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pr-4 pl-10 text-sm text-stone-800 placeholder:text-stone-400 focus:border-stone-800 focus:outline-none"
+                  className="w-full rounded-xl border border-blue-200 bg-blue-50/30 py-2.5 pr-4 pl-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-stone-500">
-                  <Tag className="h-3.5 w-3.5" />
+                <span className="mr-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-900">
+                  <Tag className="h-3.5 w-3.5 text-blue-600" />
                   키워드:
                 </span>
                 {allTags.map((tag) => (
@@ -292,10 +300,10 @@ export default function App() {
                     key={tag}
                     type="button"
                     onClick={() => setSelectedTag(tag)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                       selectedTag === tag
-                        ? 'bg-stone-900 text-white'
-                        : 'border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-stone-900'
+                        ? 'bg-blue-800 text-yellow-300 shadow-2xs'
+                        : 'border border-blue-200 bg-blue-50/50 text-blue-900 hover:border-yellow-400 hover:bg-yellow-100/80'
                     }`}
                   >
                     {tag === '전체' ? '전체 보기' : `#${tag}`}
@@ -306,8 +314,8 @@ export default function App() {
 
             {/* 연구 자료 리스트 */}
             {filteredResearch.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-stone-300 bg-white py-16 text-center">
-                <p className="text-sm text-stone-500">
+              <div className="rounded-2xl border border-dashed border-blue-300 bg-white py-16 text-center">
+                <p className="text-sm text-slate-500">
                   조건에 맞는 연구 자료가 없습니다.
                 </p>
               </div>
@@ -316,15 +324,19 @@ export default function App() {
                 {filteredResearch.map((item) => (
                   <article
                     key={item.id}
-                    className="group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition hover:border-stone-300 hover:shadow-md"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
                   >
+                    <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-blue-700 to-yellow-400 opacity-75 transition group-hover:opacity-100" />
+
                     <div>
                       <div className="mb-3 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="rounded-md bg-stone-100 px-2 py-0.5 font-semibold text-stone-700">
+                          <span className="rounded-md bg-yellow-100 px-2.5 py-0.5 font-bold text-blue-950 ring-1 ring-yellow-300/80">
                             {item.category}
                           </span>
-                          <span className="text-stone-500">{item.source}</span>
+                          <span className="font-medium text-blue-700/80">
+                            {item.source}
+                          </span>
                         </div>
 
                         {isAdmin && (
@@ -335,7 +347,7 @@ export default function App() {
                                 setEditingResearch(item);
                                 setResearchModalOpen(true);
                               }}
-                              className="rounded-lg p-1.5 text-stone-400 transition hover:bg-stone-100 hover:text-stone-800"
+                              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-blue-50 hover:text-blue-800"
                               title="수정"
                             >
                               <Pencil className="h-4 w-4" />
@@ -343,7 +355,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={() => handleDeleteResearch(item.id)}
-                              className="rounded-lg p-1.5 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600"
+                              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
                               title="삭제"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -352,21 +364,21 @@ export default function App() {
                         )}
                       </div>
 
-                      <h3 className="font-editorial text-lg leading-snug font-bold text-stone-900">
+                      <h3 className="font-editorial text-lg leading-snug font-bold text-blue-950">
                         {item.title}
                       </h3>
 
-                      <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
                         {item.summary}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-blue-50 pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {item.tags?.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-md bg-[#FAF8F5] px-2 py-0.5 text-xs text-stone-600"
+                            className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-800"
                           >
                             #{tag}
                           </span>
@@ -378,7 +390,7 @@ export default function App() {
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 transition hover:text-amber-950"
+                          className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-800 transition hover:bg-yellow-300 hover:text-blue-950"
                         >
                           자료 보기
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -392,45 +404,47 @@ export default function App() {
           </section>
         ) : (
           <section>
-            {/* 콘텐츠 아이디어 헤더 */}
-            <div className="mb-8 flex flex-col justify-between gap-4 border-b border-stone-200 pb-6 lg:flex-row lg:items-end">
-              <div>
-                <p className="mb-1 text-xs font-semibold tracking-widest text-amber-800 uppercase">
-                  Editorial Notes &amp; Drafts
-                </p>
-                <h2 className="font-editorial text-2xl font-bold text-stone-900 sm:text-3xl">
-                  콘텐츠 아이디어 및 초고
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-                  강의안, 기고 칼럼, 연구 에세이 아이디어를 기록하고 초고를 다듬는 노트입니다.
-                </p>
-              </div>
+            {/* 콘텐츠 아이디어 블루 & 옐로우 헤더 배너 */}
+            <div className="mb-8 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 p-6 text-white shadow-md sm:p-8">
+              <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+                <div>
+                  <span className="inline-flex items-center rounded-full bg-yellow-300 px-3 py-0.5 text-xs font-bold tracking-wide text-blue-950 uppercase">
+                    Editorial Notes &amp; Drafts
+                  </span>
+                  <h2 className="font-editorial mt-3 text-2xl font-bold text-white sm:text-3xl">
+                    콘텐츠 아이디어 및 초고
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">
+                    강의안, 기고 칼럼, 연구 에세이 아이디어를 기록하고 초고를 다듬는 노트입니다.
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                {/* 4교시 오픈 예정 비활성화 버튼 */}
-                <button
-                  type="button"
-                  disabled
-                  title="4교시에 Gemini 3.5 Flash Lite API와 연결될 예정입니다."
-                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-stone-200 bg-stone-100 px-4 py-2.5 text-sm font-medium text-stone-400"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  ✨ AI 초고 생성 (4교시 오픈 예정)
-                </button>
-
-                {isAdmin && (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {/* 4교시 오픈 예정 비활성화 버튼 */}
                   <button
                     type="button"
-                    onClick={() => {
-                      setEditingIdea(null);
-                      setIdeaModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-stone-700"
+                    disabled
+                    title="4교시에 Gemini 3.5 Flash Lite API와 연결될 예정입니다."
+                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-blue-400/40 bg-blue-950/60 px-4 py-2.5 text-sm font-medium text-blue-200/70"
                   >
-                    <Plus className="h-4 w-4" />
-                    새 아이디어 작성
+                    <Sparkles className="h-4 w-4 text-yellow-300/70" />
+                    ✨ AI 초고 생성 (4교시 오픈 예정)
                   </button>
-                )}
+
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingIdea(null);
+                        setIdeaModalOpen(true);
+                      }}
+                      className="inline-flex items-center gap-2 rounded-xl bg-yellow-300 px-4 py-2.5 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-yellow-200"
+                    >
+                      <Plus className="h-4 w-4" />
+                      새 아이디어 작성
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -441,10 +455,10 @@ export default function App() {
                   key={cat}
                   type="button"
                   onClick={() => setIdeaCategoryFilter(cat)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     ideaCategoryFilter === cat
-                      ? 'bg-stone-900 text-white'
-                      : 'border border-stone-200 bg-white text-stone-600 hover:border-stone-400'
+                      ? 'bg-blue-800 text-yellow-300 shadow-2xs'
+                      : 'border border-blue-200 bg-white text-blue-900 hover:border-yellow-400 hover:bg-yellow-50'
                   }`}
                 >
                   {cat}
@@ -456,7 +470,7 @@ export default function App() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-5">
                 {filteredIdeas.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500">
+                  <div className="rounded-2xl border border-dashed border-blue-300 bg-white p-10 text-center text-sm text-slate-500">
                     등록된 아이디어가 없습니다.
                   </div>
                 ) : (
@@ -469,29 +483,29 @@ export default function App() {
                         onClick={() => setSelectedIdeaId(idea.id)}
                         className={`w-full rounded-2xl border p-5 text-left transition ${
                           isSelected
-                            ? 'border-stone-900 bg-white shadow-sm'
-                            : 'border-stone-200 bg-white/80 hover:border-stone-300 hover:bg-white'
+                            ? 'border-blue-700 bg-white shadow-sm ring-2 ring-yellow-300/80'
+                            : 'border-blue-100 bg-white/90 hover:border-blue-300 hover:bg-white'
                         }`}
                       >
                         <div className="mb-2 flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-amber-800">
+                          <span className="text-xs font-bold text-blue-700">
                             {idea.category}
                           </span>
                           <span
-                            className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${statusBadgeStyle(
+                            className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${statusBadgeStyle(
                               idea.status
                             )}`}
                           >
                             {idea.status}
                           </span>
                         </div>
-                        <h3 className="font-editorial text-base leading-snug font-bold text-stone-900">
+                        <h3 className="font-editorial text-base leading-snug font-bold text-blue-950">
                           {idea.title}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-500">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
                           {idea.content}
                         </p>
-                        <div className="mt-3 text-[11px] text-stone-400">
+                        <div className="mt-3 text-[11px] text-slate-400">
                           최근 수정: {idea.updatedAt}
                         </div>
                       </button>
@@ -502,70 +516,73 @@ export default function App() {
 
               <div className="lg:col-span-7">
                 {selectedIdea ? (
-                  <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs sm:p-8">
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-700">
-                          {selectedIdea.category}
-                        </span>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusBadgeStyle(
-                            selectedIdea.status
-                          )}`}
-                        >
-                          {selectedIdea.status}
-                        </span>
-                        <span className="text-xs text-stone-400">
-                          {selectedIdea.updatedAt}
-                        </span>
+                  <article className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-2xs">
+                    <div className="h-1.5 w-full bg-gradient-to-r from-blue-700 to-yellow-400" />
+                    <div className="p-6 sm:p-8">
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-md bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-900">
+                            {selectedIdea.category}
+                          </span>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusBadgeStyle(
+                              selectedIdea.status
+                            )}`}
+                          >
+                            {selectedIdea.status}
+                          </span>
+                          <span className="text-xs text-slate-400">
+                            {selectedIdea.updatedAt}
+                          </span>
+                        </div>
+
+                        {isAdmin && (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingIdea(selectedIdea);
+                                setIdeaModalOpen(true);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-900 transition hover:bg-yellow-200"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                              편집
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteIdea(selectedIdea.id)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                              삭제
+                            </button>
+                          </div>
+                        )}
                       </div>
 
-                      {isAdmin && (
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingIdea(selectedIdea);
-                              setIdeaModalOpen(true);
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50"
+                      <h3 className="font-editorial text-xl leading-snug font-bold text-blue-950 sm:text-2xl">
+                        {selectedIdea.title}
+                      </h3>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {selectedIdea.tags?.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-yellow-50 px-2 py-0.5 text-xs font-medium text-blue-900 ring-1 ring-yellow-200"
                           >
-                            <Pencil className="h-3.5 w-3.5" />
-                            편집
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteIdea(selectedIdea.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-50"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                            삭제
-                          </button>
-                        </div>
-                      )}
-                    </div>
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
 
-                    <h3 className="font-editorial text-xl leading-snug font-bold text-stone-900 sm:text-2xl">
-                      {selectedIdea.title}
-                    </h3>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {selectedIdea.tags?.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-[#FAF8F5] px-2 py-0.5 text-xs text-stone-600"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-6 rounded-xl bg-[#FAF8F5] p-5 text-sm leading-7 whitespace-pre-line text-stone-800">
-                      {selectedIdea.content || '작성된 초고 내용이 없습니다.'}
+                      <div className="mt-6 rounded-xl border border-blue-100 bg-[#F8FAFE] p-5 text-sm leading-7 whitespace-pre-line text-slate-800">
+                        {selectedIdea.content || '작성된 초고 내용이 없습니다.'}
+                      </div>
                     </div>
                   </article>
                 ) : (
-                  <div className="flex h-full min-h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-sm text-stone-500">
+                  <div className="flex h-full min-h-[280px] items-center justify-center rounded-2xl border border-dashed border-blue-300 bg-white p-8 text-sm text-slate-500">
                     왼쪽 목록에서 아이디어를 선택하거나 새 초고를 작성해 보세요.
                   </div>
                 )}
@@ -576,7 +593,7 @@ export default function App() {
       </main>
 
       {/* 푸터 */}
-      <footer className="mt-12 border-t border-stone-200 bg-white/60 py-6 text-center text-xs text-stone-500">
+      <footer className="mt-12 border-t border-blue-100 bg-white py-6 text-center text-xs font-medium text-blue-900/60">
         교육학 연구 아카이브 &amp; 아이디어 노트 · Built with Vite + React + Tailwind CSS
       </footer>
 
