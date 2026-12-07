@@ -3,6 +3,7 @@ import {
   BookOpen,
   ExternalLink,
   FileText,
+  KeyRound,
   Lightbulb,
   Lock,
   Pencil,
@@ -16,9 +17,12 @@ import {
 import { INITIAL_IDEA_ITEMS, INITIAL_RESEARCH_ITEMS } from './data/sampleData';
 import ResearchModal from './components/ResearchModal';
 import IdeaModal from './components/IdeaModal';
+import ApiKeyModal from './components/ApiKeyModal';
+import AiDraftModal from './components/AiDraftModal';
 
 const RESEARCH_STORAGE_KEY = 'edu_research_archive_v1';
 const IDEA_STORAGE_KEY = 'edu_content_ideas_v1';
+const GEMINI_API_KEY_STORAGE = 'gemini_api_key';
 
 function loadFromStorage(key, fallback) {
   try {
@@ -55,6 +59,35 @@ export default function App() {
   const [ideaCategoryFilter, setIdeaCategoryFilter] = useState('전체');
   const [ideaModalOpen, setIdeaModalOpen] = useState(false);
   const [editingIdea, setEditingIdea] = useState(null);
+
+  // 관리자 전용 Gemini API 키 & AI 초고 생성 모달 상태 (localStorage 전용)
+  const [geminiApiKey, setGeminiApiKey] = useState(() => {
+    try {
+      return localStorage.getItem(GEMINI_API_KEY_STORAGE) || '';
+    } catch {
+      return '';
+    }
+  });
+  const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false);
+  const [aiDraftModalOpen, setAiDraftModalOpen] = useState(false);
+
+  const handleSaveApiKey = (key) => {
+    setGeminiApiKey(key);
+    try {
+      localStorage.setItem(GEMINI_API_KEY_STORAGE, key);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleDeleteApiKey = () => {
+    setGeminiApiKey('');
+    try {
+      localStorage.removeItem(GEMINI_API_KEY_STORAGE);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem(RESEARCH_STORAGE_KEY, JSON.stringify(researchItems));
@@ -420,29 +453,49 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  {/* 4교시 오픈 예정 비활성화 버튼 */}
-                  <button
-                    type="button"
-                    disabled
-                    title="4교시에 Gemini 3.5 Flash Lite API와 연결될 예정입니다."
-                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-blue-400/40 bg-blue-950/60 px-4 py-2.5 text-sm font-medium text-blue-200/70"
-                  >
-                    <Sparkles className="h-4 w-4 text-yellow-300/70" />
-                    ✨ AI 초고 생성 (4교시 오픈 예정)
-                  </button>
-
                   {isAdmin && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingIdea(null);
-                        setIdeaModalOpen(true);
-                      }}
-                      className="inline-flex items-center gap-2 rounded-xl bg-yellow-300 px-4 py-2.5 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-yellow-200"
-                    >
-                      <Plus className="h-4 w-4" />
-                      새 아이디어 작성
-                    </button>
+                    <>
+                      {/* 관리자 전용 Gemini API 키 설정 버튼 */}
+                      <button
+                        type="button"
+                        onClick={() => setApiKeyModalOpen(true)}
+                        className="inline-flex items-center gap-2 rounded-xl border border-blue-400/50 bg-blue-950/70 px-3.5 py-2.5 text-xs font-bold text-blue-100 transition hover:border-yellow-300 hover:bg-blue-950 sm:text-sm"
+                      >
+                        <KeyRound className="h-4 w-4 text-yellow-300" />
+                        🔑 Gemini API 키 설정
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                            geminiApiKey
+                              ? 'bg-emerald-400/20 text-emerald-200'
+                              : 'bg-yellow-300/20 text-yellow-200'
+                          }`}
+                        >
+                          {geminiApiKey ? '✅ 연결됨' : '⚠️ 미등록'}
+                        </span>
+                      </button>
+
+                      {/* 관리자 전용 AI 초고/아이디어 생성 버튼 */}
+                      <button
+                        type="button"
+                        onClick={() => setAiDraftModalOpen(true)}
+                        className="inline-flex items-center gap-2 rounded-xl bg-yellow-300 px-4 py-2.5 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-yellow-200"
+                      >
+                        <Sparkles className="h-4 w-4" />
+                        ✨ AI로 새 초고/아이디어 만들기
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingIdea(null);
+                          setIdeaModalOpen(true);
+                        }}
+                        className="inline-flex items-center gap-2 rounded-xl border border-blue-300/50 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                      >
+                        <Plus className="h-4 w-4" />
+                        직접 작성
+                      </button>
+                    </>
                   )}
                 </div>
               </div>
@@ -617,6 +670,27 @@ export default function App() {
         }}
         onSave={handleSaveIdea}
       />
+
+      {isAdmin && (
+        <>
+          <ApiKeyModal
+            isOpen={apiKeyModalOpen}
+            apiKey={geminiApiKey}
+            onClose={() => setApiKeyModalOpen(false)}
+            onSaveKey={handleSaveApiKey}
+            onDeleteKey={handleDeleteApiKey}
+          />
+
+          <AiDraftModal
+            isOpen={aiDraftModalOpen}
+            apiKey={geminiApiKey}
+            researchItems={researchItems}
+            onClose={() => setAiDraftModalOpen(false)}
+            onSaveDraft={handleSaveIdea}
+            onOpenApiKeySettings={() => setApiKeyModalOpen(true)}
+          />
+        </>
+      )}
     </div>
   );
 }
